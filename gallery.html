@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Галерея</title>
+  <style>
+    * {margin:0; padding:0; box-sizing:border-box;}
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3e5f5;
+      min-height: 100vh;
+      position: relative;
+      padding-top: 60px;
+      color: #4a148c;
+    }
+    header {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 60px;
+      background: #222;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 30px;
+      z-index: 1000;
+    }
+    header .logo {
+      font-weight: bold;
+      font-size: 1.5rem;
+    }
+    header nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    header nav a:hover {
+      color: #ffa500;
+    }
+
+    .gallery {
+      position: relative;
+      max-width: 900px;
+      margin: 100px auto 80px;
+      height: 500px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      overflow: visible;
+      padding: 20px;
+      z-index: 1;
+    }
+
+    .gallery::before, .gallery::after {
+      content: "";
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      background-size: cover;
+      border-radius: 50%;
+      opacity: 0.15;
+      z-index: 0;
+    }
+    .gallery::before {
+      top: -60px;
+      left: -60px;
+      background-image: url('https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d?auto=format&fit=crop&w=150&q=80');
+    }
+    .gallery::after {
+      bottom: -60px;
+      right: -60px;
+      background-image: url('https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=150&q=80');
+    }
+
+    .photo {
+      position: absolute;
+      border-radius: 15px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+      border: 4px solid white;
+      object-fit: cover;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    .photo:hover {
+      transform: scale(1.05);
+      z-index: 10;
+    }
+
+    .photo1 {
+      top: 20px; left: 20px;
+      width: 280px; height: 180px;
+      z-index: 5;
+    }
+    .photo2 {
+      top: 120px; left: 220px;
+      width: 300px; height: 220px;
+      z-index: 8;
+    }
+    .photo3 {
+      top: 80px; left: 480px;
+      width: 250px; height: 150px;
+      z-index: 6;
+    }
+    .photo4 {
+      top: 280px; left: 350px;
+      width: 220px; height: 160px;
+      z-index: 7;
+    }
+    .photo5 {
+      top: 320px; left: 50px;
+      width: 200px; height: 140px;
+      z-index: 4;
+    }
+
+    .contact-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #4a148c;
+      color: white;
+      padding: 15px 25px;
+      border-radius: 50px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(74, 20, 140, 0.4);
+      z-index: 1100;
+      transition: background-color 0.3s ease;
+      border: none;
+    }
+    .contact-btn:hover {
+      background-color: #7e57c2;
+    }
+
+    footer {
+      position: relative;
+      background: #222;
+      color: white;
+      text-align: center;
+      padding: 20px 10px;
+      font-size: 0.9rem;
+      margin-top: 60px;
+    }
+    footer a {
+      color: #ffa500;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">MyLogo</div>
+  <nav>
+    <a href="index.html">Головна</a>
+    <a href="about.html">Про нас</a>
+    <a href="gallery.html">Галерея</a>
+  </nav>
+</header>
+
+<section class="gallery" id="gallery">
+  <img class="photo photo1" src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80" alt="Фото 1" />
+  <img class="photo photo2" src="https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d?auto=format&fit=crop&w=400&q=80" alt="Фото 2" />
+  <img class="photo photo3" src="https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=400&q=80" alt="Фото 3" />
+  <img class="photo photo4" src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=400&q=80" alt="Фото 4" />
+  <img class="photo photo5" src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=400&q=80" alt="Фото 5" />
+</section>
+
+<button class="contact-btn" onclick="alert('Зв\'яжіться з нами!')">Контакти</button>
+
+<footer>
+  <p>© 2025 Всі права захищені.</p>
+</footer>
+
+</body>
+</html>
